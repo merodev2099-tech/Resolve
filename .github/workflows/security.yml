@@ -33,7 +33,7 @@ jobs:
     name: Dependency audit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7
         with:
@@ -65,7 +65,7 @@ jobs:
     name: Secret scan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Tout l'historique : un secret retiré du dernier commit reste dans les
           # précédents, et c'est là qu'il faut le chercher.
@@ -101,7 +101,7 @@ jobs:
       security-events: write
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: github/codeql-action/init@v3
         with:
           languages: javascript-typescript
@@ -122,7 +122,7 @@ jobs:
       matrix:
         target: [web, worker, migrate]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build ${{ matrix.target }}
         run: docker build --file docker/Dockerfile --target ${{ matrix.target }} --tag scan:${{ matrix.target }} .
       - uses: aquasecurity/trivy-action@v0.36.0
