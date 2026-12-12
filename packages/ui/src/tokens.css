@@ -1,0 +1,272 @@
+/*
+ * Open HelpDesk tokens.
+ * Three sets:
+ *  1. Product (agent space, administration, portal) — deep green accent #0B5F46.
+ *     The portal substitutes the tenant accent for --acc at runtime.
+ *  2. Cloud console — copper accent, warm neutrals. Apply .surface-console.
+ *  3. Public site — dark background #08281E.
+ *
+ * Dark theme: stamp [data-theme="dark"] on <html>.
+ */
+
+/* ---------- 1. Product — light (V2) ---------- */
+:root {
+  /* V2 renames the accent to --brand and pulls the neutrals onto the values the
+     customer portal already used, so the three product surfaces finally share
+     one palette instead of three near-identical ones. The --acc* names stay as
+     aliases: they are spelled across the whole app, and a rename would have been
+     a few hundred edits with nothing to show for them. */
+  --brand: #0b5f46;
+  --brand-2: #0e7a58;
+  --brand-t: #eaf3ee;
+  --brand-b: #c7ddd3;
+  --acc: var(--brand);
+  --acc-2: var(--brand-2);
+  --acc-t: var(--brand-t);
+  --acc-b: var(--brand-b);
+  /* Ink for text sitting ON a --brand fill. --brand cannot serve both roles
+     across both themes: as a text colour it has to contrast with the panel (so
+     it goes light in dark mode), and as a button fill the label has to contrast
+     with IT. White on the dark-theme mint is 2.3:1 — below the 4.5 AA asks for.
+     Splitting the role costs one token; a fill dark enough for white in dark
+     mode would cost the accent its legibility as text. */
+  --on-brand: #ffffff;
+  --canvas: #f3f6f4;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --sunk: #f0f4f1;
+  --hi: #fff9db;
+  --ink: #0d1c17;
+  --ink-2: #51625b;
+  --ink-3: #84948d;
+  --mute: #84948d;
+  --line: #e4e9e6;
+  --line-2: #eef2f0;
+  /* Internal notes — always pale yellow + padlock (never ambiguous) */
+  --note: #fdf6dc;
+  --note-b: #efe3b0;
+  --note-line: var(--note-b);
+  /* Note ink: the V2 composer and the "internal note" chip use it for text on
+     --note, where --wait is too orange to read as the same family. */
+  --note-ink: #8a6d1a;
+  /* Ticket statuses: new / open / waiting / on hold / solved / closed.
+     V2 shifts "new" from indigo to violet and names it --viol. */
+  --viol: #7c3aed;
+  --viol-t: #f3e8fd;
+  --new: var(--viol);
+  --new-t: var(--viol-t);
+  --open: #1d4ed8;
+  --open-t: #e9eefc;
+  --wait: #b45309;
+  --wait-t: #fdf2e3;
+  --pause: #546a7b;
+  --pause-t: #edf1f4;
+  --ok: #0e7a58;
+  --ok-t: #e5f1ea;
+  /* Same split as --on-brand, same reason: white on the dark-theme --ok is
+     1.9:1. Only the solved chips and the "resolve" button fill with it. */
+  --on-ok: #ffffff;
+  --closed: #6b7280;
+  --closed-t: #f0f1f3;
+  --dang: #c0342b;
+  --dang-t: #fdecea;
+  /* Chart series (AG-09) — CVD-validated on a light surface (dataviz) */
+  --chart-1: #0e8a5f;
+  --chart-2: #2563eb;
+  /* The muted half of a two-value series (created vs solved bars): same hue as
+     --brand, one step back. --brand-b would do in light, but in dark it is a
+     hairline colour that disappears against --panel — so the pair gets its own
+     token and each theme picks a value that reads on its own background. */
+  --series-mute: #c7ddd3;
+  /* Public site */
+  --site-dark: #08281e;
+  /* Typography — the faces are shipped by fonts.css, not merely named here. */
+  --font-ui: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* V2 sets titles in Bricolage Grotesque: screen headings, the wordmark, KPI
+     figures. Bricolage has no Cyrillic or Greek face, so those languages fall
+     back to Inter — which is why the fallback is Inter and not a generic. */
+  --font-title: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  /* Scrims — read off the agent and administration mockups. Four densities, one
+     per kind of surface laid over the screen; the mockups hardcode them, hence
+     identical in both themes (they are already near opaque).
+     The locked-panel veil, by contrast, follows the theme: see --veil. */
+  --scrim-palette: rgba(8, 14, 12, 42%); /* ⌘K palette — plus blur 2px, padding-top 11vh */
+  --scrim-drawer: rgba(8, 14, 12, 34%); /* side drawer */
+  --scrim-modal: rgba(8, 14, 12, 44%); /* centered modal — padding 24 */
+  --scrim-viewer: rgba(6, 12, 10, 86%); /* attachment viewer */
+  /* Disabled/locked panel: a veil in the color of the background, not a
+     darkening — the content stays readable under the 3px blur. */
+  --veil: rgba(243, 246, 244, 60%);
+}
+
+/* ---------- 1bis. Product — dark ---------- */
+[data-theme="dark"] {
+  /* V2 designs the light theme only. The dark one is a shipped feature, so it
+     keeps its own values and simply gains the new names — otherwise every V2
+     screen would lose its colours the moment the theme is switched. */
+  --brand: #34c08d;
+  --brand-2: #48d0a0;
+  --brand-t: #12291f;
+  --brand-b: #1e4536;
+  --acc: var(--brand);
+  --acc-t: var(--brand-t);
+  --acc-b: var(--brand-b);
+  /* 8.2:1 on #34c08d — a mint button carries dark ink, as dark themes do. */
+  --on-brand: #08120e;
+  --canvas: #080c0b;
+  --bg: #0e1413;
+  --panel: #131b18;
+  --sunk: #0a100e;
+  --hi: #2a2510;
+  --ink: #e8efeb;
+  --ink-2: #98aaa3;
+  --ink-3: #6a7c76;
+  --mute: #96a59e;
+  --line: #232e2a;
+  --line-2: #1a2320;
+  --acc-2: var(--brand-2);
+  --veil: rgba(8, 12, 11, 62%);
+  --note: #251e0c;
+  --note-b: #5c4a16;
+  --note-line: var(--note-b);
+  --note-ink: #e0c46a;
+  --viol: #a98bf5;
+  --viol-t: #241a3b;
+  --new: var(--viol);
+  --new-t: var(--viol-t);
+  --open: #7ba1f5;
+  --open-t: #141f38;
+  --wait: #e0a85c;
+  --wait-t: #2e2113;
+  --pause: #9fb2bf;
+  --pause-t: #1a2228;
+  --ok: #48d0a0;
+  --ok-t: #122a20;
+  --on-ok: #08120e;
+  --closed: #9ca3af;
+  --closed-t: #1b1f1e;
+  --dang: #f0736a;
+  --dang-t: #2e1614;
+  /* Chart series — CVD-validated on a dark surface (dataviz) */
+  --chart-1: #2ea47c;
+  --chart-2: #5a87e8;
+  --series-mute: #2f7a5c;
+}
+
+/* ---------- 1ter. Customer portal (.surface-portal) — PT mockup palette ---------- */
+.surface-portal {
+  --canvas: #f6f9f7;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --sunk: #f1f5f2;
+  --line: #e4e9e6;
+  --line-2: #eef2f0;
+  --ink: #0d1c17;
+  --ink-2: #51625b;
+  --ink-3: #84948d;
+  --mute: #84948d;
+  --acc: #0b5f46;
+  --acc-2: #0e7a58;
+  --acc-t: #eaf3ee;
+  --acc-b: #c7ddd3;
+  /* Statuses: the portal shifts the product's tinted backgrounds slightly. */
+  --wait-t: #fdf2e3;
+  --ok-t: #e5f1ea;
+  --open-t: #e9eefc;
+  /* Flat fill of the solid buttons and of the CTA card: gradient --cta-a → --cta-b.
+     Distinct from --acc, which stays substitutable by the tenant accent. */
+  --cta-a: #0b5f46;
+  --cta-b: #073e2d;
+  /* Shadow scale: 1 resting (cards), 2 floating (search, solid buttons),
+     3 detached (dropdown, CTA card, sign-in card). */
+  --sh-1: 0 1px 2px rgb(13 28 23 / 4%);
+  --sh-2:
+    0 1px 2px rgb(13 28 23 / 4%), 0 10px 26px -14px rgb(13 28 23 / 16%);
+  --sh-3:
+    0 2px 4px rgb(13 28 23 / 5%), 0 26px 54px -22px rgb(11 95 70 / 34%);
+  /* Serif titles: logo, hero, page titles, article h2. */
+  --font-title: Newsreader, "Iowan Old Style", Georgia, serif;
+}
+[data-theme="dark"] .surface-portal,
+.surface-portal[data-theme="dark"] {
+  --canvas: #080d0c;
+  --bg: #0d1312;
+  --panel: #131b18;
+  --sunk: #0b1110;
+  --line: #232e2a;
+  --line-2: #1a2320;
+  --ink: #e8efeb;
+  --ink-2: #96a8a1;
+  --ink-3: #6b7d77;
+  --mute: #6b7d77;
+  --acc: #34c08d;
+  --acc-2: #4ad3a3;
+  --acc-t: #12291f;
+  --acc-b: #22503e;
+  --wait-t: #2c2013;
+  --ok-t: #122a20;
+  --open-t: #141f38;
+  --cta-a: #11533d;
+  --cta-b: #0a3327;
+  --sh-1: 0 1px 2px rgb(0 0 0 / 30%);
+  --sh-2: 0 1px 2px rgb(0 0 0 / 30%), 0 12px 28px -16px rgb(0 0 0 / 70%);
+  --sh-3: 0 2px 6px rgb(0 0 0 / 40%), 0 28px 56px -24px rgb(0 0 0 / 80%);
+}
+
+/* ---------- 2. Cloud console — light ----------
+ * Aesthetics deliberately distinct from the product (copper accent, CONSOLE banner):
+ * no screenshot should ever be mistaken for the customer app. */
+.surface-console {
+  --cu: #a2521c;
+  --cu-t: #faefe6;
+  --cu-b: #e7c9ac;
+  --cu-deep: #3b2413;
+  --canvas: #f8f6f4;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --sunk: #f3f0ed;
+  --ink: #1f1813;
+  --mute: #79706a;
+  --mute-t: #f1eeeb;
+  --line: #e6e1dc;
+  --ok: #137a54;
+  --ok-t: #e3f1eb;
+  --dang: #be3a2e;
+  --dang-t: #fcebe9;
+  --info: #1d4ed8;
+  --info-t: #e8eefc;
+  --vio: #6d28d9;
+  --vio-t: #f1eafd;
+  --scrim: rgba(31, 24, 19, 0.42);
+  /* The console never uses the product accent */
+  --acc: var(--cu);
+  --acc-t: var(--cu-t);
+  --acc-b: var(--cu-b);
+}
+
+/* ---------- 2bis. Cloud console — dark ---------- */
+[data-theme="dark"] .surface-console,
+.surface-console[data-theme="dark"] {
+  --cu: #e09a5e;
+  --cu-t: #2a1c10;
+  --cu-b: #4a3220;
+  --cu-deep: #231710;
+  --canvas: #0c0908;
+  --bg: #14100d;
+  --panel: #1a1512;
+  --sunk: #110d0b;
+  --ink: #f0eae4;
+  --mute: #9c918a;
+  --mute-t: #1d1815;
+  --line: #2c2521;
+  --ok: #3fbe8c;
+  --ok-t: #0f2a20;
+  --dang: #f0736a;
+  --dang-t: #2e1614;
+  --info: #7ba1f5;
+  --info-t: #141f38;
+  --vio: #a98bf5;
+  --vio-t: #241a3b;
+  --scrim: rgba(4, 3, 2, 0.6);
+}

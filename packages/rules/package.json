@@ -1,0 +1,27 @@
+{
+  "name": "@openhelpdesk/rules",
+  "version": "0.2.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "run": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@openhelpdesk/db": "workspace:*",
+    "@openhelpdesk/mail": "workspace:*",
+    "@openhelpdesk/push": "workspace:*",
+    "@openhelpdesk/webhooks": "workspace:*",
+    "drizzle-orm": "^0.45.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.1",
+    "tsx": "^4.23.13",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.0"
+  }
+}

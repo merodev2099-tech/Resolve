@@ -1,0 +1,56 @@
+{
+  "name": "@openhelpdesk/ee-web",
+  "version": "0.2.0",
+  "private": true,
+  "license": "SEE LICENSE IN ../LICENSE",
+  "type": "module",
+  "exports": {
+    "./settings/agent-sso/page": "./src/settings/agent-sso/page.tsx",
+    "./settings/agent-sso/actions": "./src/settings/agent-sso/actions.ts",
+    "./settings/customer-sso/page": "./src/settings/customer-sso/page.tsx",
+    "./settings/customer-sso/detail-page": "./src/settings/customer-sso/detail-page.tsx",
+    "./settings/audit/page": "./src/settings/audit/page.tsx",
+    "./settings/audit/export-route": "./src/settings/audit/export-route.ts",
+    "./portal/sso-section": "./src/portal/sso-section.tsx",
+    "./portal/sso-actions": "./src/portal/sso-actions.ts",
+    "./portal/sso-data": "./src/portal/sso-data.ts",
+    "./settings/assistant/page": "./src/settings/assistant/page.tsx",
+    "./settings/assistant/actions": "./src/settings/assistant/actions.ts",
+    "./tickets/ai-draft": "./src/tickets/ai-draft.tsx",
+    "./tickets/ai-summary": "./src/tickets/ai-summary.tsx",
+    "./tickets/ai-actions": "./src/tickets/ai-actions.ts",
+    "./desk/licences/page": "./src/desk/licences/page.tsx",
+    "./desk/reviews/page": "./src/desk/reviews/page.tsx",
+    "./desk/reviews/evidence-route": "./src/desk/reviews/evidence-route.ts",
+    "./desk/lifecycle/page": "./src/desk/lifecycle/page.tsx",
+    "./desk/shadow/page": "./src/desk/shadow/page.tsx",
+    "./desk/config/connectors-tab": "./src/desk/config/connectors-tab.tsx",
+    "./desk/config/budgets-tab": "./src/desk/config/budgets-tab.tsx",
+    "./desk/config/lifecycle-tab": "./src/desk/config/lifecycle-tab.tsx",
+    "./desk/config/scim-section": "./src/desk/config/scim-section.tsx",
+    "./desk/config/governance-sections": "./src/desk/config/governance-sections.tsx",
+    "./desk/config/reviews-section": "./src/desk/config/reviews-section.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@openhelpdesk/config": "workspace:*",
+    "@openhelpdesk/crypto": "workspace:*",
+    "@openhelpdesk/db": "workspace:*",
+    "@openhelpdesk/desk": "workspace:*",
+    "@openhelpdesk/ee-ai": "workspace:*",
+    "@openhelpdesk/ee-desk": "workspace:*",
+    "drizzle-orm": "^0.45.2"
+  },
+  "peerDependencies": {
+    "next": "*",
+    "react": "*",
+    "react-dom": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.1",
+    "@types/react": "^19.0.0",
+    "typescript": "^7.0.2"
+  }
+}
